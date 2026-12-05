@@ -15,47 +15,47 @@ enum Waypoint {
 
 fn to_waypoint(c: char) -> Option<Waypoint> {
     match c {
-        'r' => Some(Waypoint::R),  
+        'r' => Some(Waypoint::R),
         'o' => Some(Waypoint::O),
-        'y' => Some(Waypoint::Y),  
-        'g' => Some(Waypoint::G),  
-        'b' => Some(Waypoint::B),  
-        'v' => Some(Waypoint::V),    
-        _   => None
+        'y' => Some(Waypoint::Y),
+        'g' => Some(Waypoint::G),
+        'b' => Some(Waypoint::B),
+        'v' => Some(Waypoint::V),
+        _ => None,
     }
 }
 
 impl Waypoint {
-
     fn position(&self) -> i8 {
         *self as i8
     }
 
     fn distance_to(&self, target: Waypoint) -> i64 {
-        let val = target.position() - &self.position();
+        let val = target.position() - self.position();
         if val > 0 {
-            return val.into();
+            val.into()
         } else {
-            return (6 + val).into();
+            (6 + val).into()
         }
     }
 }
 
-
 pub fn part_one(input: &str) -> Option<u64> {
-    Some(input.chars()
-              .flat_map(to_waypoint)
-              .fold(
-                (0, Waypoint::R), 
-                |(n, current), waypoint| (n+current.distance_to(waypoint), waypoint)
-              ).0 as u64)
+    Some(
+        input
+            .chars()
+            .flat_map(to_waypoint)
+            .fold((0, Waypoint::R), |(n, current), waypoint| {
+                (n + current.distance_to(waypoint), waypoint)
+            })
+            .0 as u64,
+    )
 }
 
 fn to_waypoint_vec(input: impl IntoIterator<Item = Waypoint>) -> Vec<Vec<Waypoint>> {
     input.into_iter().group()
 }
 fn remove_largest_remaining(from: Waypoint, remaining: &mut Vec<Vec<Waypoint>>) -> (i8, Waypoint) {
-
     let mut largest = 0;
     for elem in remaining.iter() {
         let m = elem.first().map(|w| from.distance_to(*w)).unwrap_or(0);
@@ -70,7 +70,7 @@ fn remove_largest_remaining(from: Waypoint, remaining: &mut Vec<Vec<Waypoint>>) 
             waypoint = elem.pop().unwrap_or(Waypoint::R);
         }
     }
-    return (largest as i8, waypoint);
+    (largest as i8, waypoint)
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
@@ -82,8 +82,7 @@ pub fn part_two(input: &str) -> Option<u64> {
         let (distance, new) = remove_largest_remaining(current_waypoint, &mut waypoints);
         current_waypoint = new;
 
-
-        current_distance = current_distance + (distance as u64);
+        current_distance += distance as u64;
     }
     Some(current_distance)
 }

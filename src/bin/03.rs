@@ -1,4 +1,4 @@
-use std::collections::{HashMap};
+use std::collections::HashMap;
 
 advent_of_code::solution!(3);
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -8,20 +8,19 @@ struct Position {
 }
 struct Positions {
     rows: HashMap<usize, Vec<Position>>,
-    columns: HashMap<usize, Vec<Position>>, 
+    columns: HashMap<usize, Vec<Position>>,
 }
 
 impl Positions {
-
     fn get_row(&self, i: usize) -> &[Position] {
-        return self.rows.get(&i).map_or(&[], |v| v.as_slice());
+        self.rows.get(&i).map_or(&[], |v| v.as_slice())
     }
     fn get_column(&self, i: usize) -> &[Position] {
-        return self.columns.get(&i).map_or(&[], |v| v.as_slice());
+        self.columns.get(&i).map_or(&[], |v| v.as_slice())
     }
 
-    fn has_position(&self, x: usize, y: usize) -> bool{
-        return self.get_row(y).iter().any(|p| p.x == x);
+    fn has_position(&self, x: usize, y: usize) -> bool {
+        self.get_row(y).iter().any(|p| p.x == x)
     }
 }
 
@@ -31,12 +30,9 @@ fn parse(input: &str) -> Positions {
     let mut positions = Vec::new();
     for (y, row) in lines.enumerate() {
         size += 1;
-        for(x, c) in row.chars().enumerate() {
+        for (x, c) in row.chars().enumerate() {
             if c == '#' {
-                positions.push(Position {
-                    x: x,
-                    y: y,
-                });
+                positions.push(Position { x, y });
             }
         }
     }
@@ -48,16 +44,11 @@ fn parse(input: &str) -> Positions {
         rows.insert(i, row);
         columns.insert(i, column);
     }
-    return Positions {
-        rows: rows,
-        columns: columns
-    };
-    
+    Positions { rows, columns }
 }
 
-
 fn is_matching(column: &[Position], y1: usize, y2: usize) -> bool {
-    return column.iter().any(|pos| pos.y == y1) && column.iter().any(|pos| pos.y == y2);
+    column.iter().any(|pos| pos.y == y1) && column.iter().any(|pos| pos.y == y2)
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
@@ -124,7 +115,9 @@ mod tests {
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&advent_of_code::template::read_file_part("examples", DAY, 2));
+        let result = part_two(&advent_of_code::template::read_file_part(
+            "examples", DAY, 2,
+        ));
         assert_eq!(result, Some(6));
     }
 }
