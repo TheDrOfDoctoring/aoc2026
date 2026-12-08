@@ -1,7 +1,9 @@
 advent_of_code::solution!(4);
 
 fn matches(input: impl Iterator<Item = char>, target: &str) -> bool {
-    input.zip(target.chars()).all(|(i, t)| i == t || i == '?' || t == '?')
+    input
+        .zip(target.chars())
+        .all(|(i, t)| i == t || i == '?' || t == '?')
 }
 
 fn cycle_matches(input: &str, target: &str, size: usize) -> bool {
